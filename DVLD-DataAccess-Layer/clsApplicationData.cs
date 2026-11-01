@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -57,6 +58,13 @@ namespace DVLDDataAccessLayer
                         }
                         catch
                         {
+                            string SourceName = "DVLD App";
+                            if (!EventLog.Exists(SourceName))
+                            {
+                                EventLog.CreateEventSource(SourceName,"Application");
+                            }
+
+                            EventLog.WriteEntry(SourceName, "Failed to find Application by id", EventLogEntryType.Error);
                             return false;
                         }
                     }
