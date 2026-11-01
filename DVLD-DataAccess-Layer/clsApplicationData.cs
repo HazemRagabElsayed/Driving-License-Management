@@ -270,6 +270,14 @@ namespace DVLDDataAccessLayer
                         }
                         catch
                         {
+                            string SourceName = "DVLD App";
+                            if (!EventLog.Exists(SourceName))
+                            {
+                                EventLog.CreateEventSource(SourceName, "Application");
+                            }
+
+                            EventLog.WriteEntry(SourceName, "Error : Failed to IsExist Applications", EventLogEntryType.Error);
+
                             return false;
                         }
                     }
