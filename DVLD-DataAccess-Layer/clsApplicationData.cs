@@ -131,7 +131,13 @@ namespace DVLDDataAccessLayer
                     }
                     catch
                     {
+                        string SourceName = "DVLD App";
+                        if (!EventLog.Exists(SourceName))
+                        {
+                            EventLog.CreateEventSource(SourceName, "Application");
+                        }
 
+                        EventLog.WriteEntry(SourceName, "Error : Failed to Add New Application", EventLogEntryType.Error);
                     }
                 }
             }
