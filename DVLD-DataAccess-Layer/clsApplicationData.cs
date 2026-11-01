@@ -237,7 +237,7 @@ namespace DVLDDataAccessLayer
                             EventLog.CreateEventSource(SourceName, "Application");
                         }
 
-                        EventLog.WriteEntry(SourceName, "Error : Failed to GetAll Applications", EventLogEntryType.Error);
+                        EventLog.WriteEntry(SourceName, "Error : Failed to Get All Applications", EventLogEntryType.Error);
                         return null;
                     }
                 }
@@ -276,7 +276,7 @@ namespace DVLDDataAccessLayer
                                 EventLog.CreateEventSource(SourceName, "Application");
                             }
 
-                            EventLog.WriteEntry(SourceName, "Error : Failed to IsExist Applications", EventLogEntryType.Error);
+                            EventLog.WriteEntry(SourceName, "Error : Failed to Check if Application IsExist", EventLogEntryType.Error);
 
                             return false;
                         }
@@ -312,6 +312,7 @@ namespace DVLDDataAccessLayer
                         }
                         catch
                         {
+                          
                             return false;
                         }
                     }
