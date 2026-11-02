@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Data.SqlClient;
+using System.Diagnostics;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -75,6 +76,13 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to find Detained License", EventLogEntryType.Error);
                 return false;
             }
             finally
@@ -148,6 +156,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to find Detained License", EventLogEntryType.Error);
+
                 return false;
             }
             finally
@@ -214,6 +230,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to add new Detained License", EventLogEntryType.Error);
+
             }
             finally
             {
@@ -284,6 +308,13 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to update Detained License", EventLogEntryType.Error);
 
             }
             finally
@@ -321,6 +352,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to get all Detained Licenses", EventLogEntryType.Error);
+
                 return null;
             }
             finally
@@ -391,6 +430,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to check if Detained License exists or doesn't  ", EventLogEntryType.Error);
+
                 return false;
             }
             finally
@@ -421,6 +468,13 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to delete Detained License", EventLogEntryType.Error);
 
             }
             finally
@@ -467,6 +521,13 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to release Detained License", EventLogEntryType.Error);
 
             }
             finally
@@ -513,6 +574,13 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to release Detained License", EventLogEntryType.Error);
 
             }
             finally
