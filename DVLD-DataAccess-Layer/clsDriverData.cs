@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -49,6 +50,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to find Driver", EventLogEntryType.Error);
+
                 return false;
             }
             finally
@@ -93,6 +102,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to find Driver", EventLogEntryType.Error);
+
                 return false;
             }
             finally
@@ -138,6 +155,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to find Driver", EventLogEntryType.Error);
+
                 return false;
             }
             finally
@@ -188,6 +213,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to add new Driver", EventLogEntryType.Error);
+
             }
             finally
             {
@@ -225,6 +258,13 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to update Driver", EventLogEntryType.Error);
 
             }
             finally
@@ -262,6 +302,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to get all Drivers", EventLogEntryType.Error);
+
                 return null;
             }
             finally
@@ -297,6 +345,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to check if Driver exists or doesn't", EventLogEntryType.Error);
+
                 return false;
             }
             finally
@@ -328,6 +384,13 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to delete Driver", EventLogEntryType.Error);
 
             }
             finally
@@ -366,6 +429,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to check if person is a driver", EventLogEntryType.Error);
+
                 return false;
             }
             finally
