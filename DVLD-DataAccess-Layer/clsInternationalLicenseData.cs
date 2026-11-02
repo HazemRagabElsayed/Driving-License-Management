@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -57,6 +58,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to find International License", EventLogEntryType.Error);
+
                 return false;
             }
             finally
@@ -122,6 +131,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to add new International License", EventLogEntryType.Error);
+
             }
             finally
             {
@@ -176,6 +193,13 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to update International License", EventLogEntryType.Error);
 
             }
             finally
@@ -214,6 +238,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to get all International Licenses", EventLogEntryType.Error);
+
                 return null;
             }
             finally
@@ -260,6 +292,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to get all International Licenses", EventLogEntryType.Error);
+
                 return null;
             }
             finally
@@ -307,6 +347,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to get driver Licenses", EventLogEntryType.Error);
+
                 return null;
             }
             finally
@@ -341,6 +389,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to check if international license exists or doesn't ", EventLogEntryType.Error);
+
                 return false;
             }
             finally
@@ -377,6 +433,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to check if application has an international license or doesn't ", EventLogEntryType.Error);
+
                 return false;
             }
             finally
@@ -407,6 +471,13 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to delete international license", EventLogEntryType.Error);
 
             }
             finally
@@ -446,6 +517,13 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to get active international license id", EventLogEntryType.Error);
 
             }
             finally
