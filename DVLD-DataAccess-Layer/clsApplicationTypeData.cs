@@ -43,7 +43,7 @@ namespace DVLDDataAccessLayer
                     EventLog.CreateEventSource(SourceName, "Application");
                 }
 
-                EventLog.WriteEntry(SourceName, "Error : Failed to get all Applications", EventLogEntryType.Error);
+                EventLog.WriteEntry(SourceName, "Error : Failed to get all Application types", EventLogEntryType.Error);
 
                 return null;
             }
@@ -96,7 +96,7 @@ namespace DVLDDataAccessLayer
                     EventLog.CreateEventSource(SourceName, "Application");
                 }
 
-                EventLog.WriteEntry(SourceName, "Error : Failed to find an Application", EventLogEntryType.Error);
+                EventLog.WriteEntry(SourceName, "Error : Failed to find an Application type", EventLogEntryType.Error);
 
                 return false;
             }
@@ -149,7 +149,7 @@ namespace DVLDDataAccessLayer
                     EventLog.CreateEventSource(SourceName, "Application");
                 }
 
-                EventLog.WriteEntry(SourceName, "Error : Failed to find an Application by type title", EventLogEntryType.Error);
+                EventLog.WriteEntry(SourceName, "Error : Failed to find an Application type by type title", EventLogEntryType.Error);
 
                 return false;
             }
@@ -190,7 +190,7 @@ namespace DVLDDataAccessLayer
                     EventLog.CreateEventSource(SourceName, "Application");
                 }
 
-                EventLog.WriteEntry(SourceName, "Error : Failed to update an Application", EventLogEntryType.Error);
+                EventLog.WriteEntry(SourceName, "Error : Failed to update an Application Type", EventLogEntryType.Error);
 
             }
             finally
