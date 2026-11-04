@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Diagnostics;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -96,6 +97,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to find person", EventLogEntryType.Error);
+
                 return false;
             }
             finally
@@ -181,6 +190,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to find person", EventLogEntryType.Error);
+
                 return false;
             }
             finally
@@ -284,6 +301,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to add new person", EventLogEntryType.Error);
+
             }
             finally
             {
@@ -366,6 +391,13 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to update person", EventLogEntryType.Error);
 
             }
             finally
@@ -407,6 +439,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to get all people", EventLogEntryType.Error);
+
                 return null;
             }
             finally
@@ -443,6 +483,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to check if person exists or doesn't", EventLogEntryType.Error);
+
                 return false;
             }
             finally
@@ -479,6 +527,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to check if person exists or doesn't", EventLogEntryType.Error);
+
                 return false;
             }
             finally
@@ -509,6 +565,13 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to delete person", EventLogEntryType.Error);
 
             }
             finally
@@ -555,6 +618,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to get age of a person", EventLogEntryType.Error);
+
                 return -1;
             }
             finally
