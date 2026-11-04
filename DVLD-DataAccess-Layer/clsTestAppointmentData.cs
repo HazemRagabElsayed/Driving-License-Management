@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -63,6 +64,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to find test appointment", EventLogEntryType.Error);
+
                 return false;
             }
             finally
@@ -120,25 +129,33 @@ namespace DVLDDataAccessLayer
                 command.Parameters.AddWithValue("@RetakeTestApplicationID", DBNull.Value);
             }
 
-                try
+            try
+            {
+                Connection.Open();
+            
+                object Result = command.ExecuteScalar();
+            
+                if (int.TryParse(Result?.ToString(), out int ID))
                 {
-                    Connection.Open();
-
-                    object Result = command.ExecuteScalar();
-
-                    if (int.TryParse(Result?.ToString(), out int ID))
-                    {
-                        TestAppointmentID = ID;
-
-                    }
+                    TestAppointmentID = ID;
+            
                 }
-                catch
+            }
+            catch
+            {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
                 {
+                    EventLog.CreateEventSource(SourceName, "Application");
                 }
-                finally
-                {
-                    Connection.Close();
-                }
+            
+                EventLog.WriteEntry(SourceName, "Error : Failed to add new test appointment", EventLogEntryType.Error);
+            
+            }
+            finally
+            {
+                Connection.Close();
+            }
 
             return TestAppointmentID;
         }
@@ -190,6 +207,13 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to update test appointment", EventLogEntryType.Error);
 
             }
             finally
@@ -227,6 +251,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to get all test appointments", EventLogEntryType.Error);
+
                 return null;
             }
             finally
@@ -271,6 +303,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to get all test appointments per test type", EventLogEntryType.Error);
+
                 return null;
             }
             finally
@@ -305,6 +345,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to check if test appointment exists or doesn't", EventLogEntryType.Error);
+
                 return false;
             }
             finally
@@ -336,6 +384,13 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to delete test appointment", EventLogEntryType.Error);
 
             }
             finally
@@ -406,6 +461,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to get last test appointment by LD app id and test type", EventLogEntryType.Error);
+
                 return false;
             }
             finally
@@ -448,6 +511,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to get last test appointment", EventLogEntryType.Error);
+
             }
             finally
             {
@@ -495,6 +566,14 @@ and ta.TestTypeID = @TestTypeID";
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to check if person has an active test appointment per test type or doesn't", EventLogEntryType.Error);
+
                 return false;
             }
             finally
@@ -536,6 +615,14 @@ and ta.TestTypeID = @TestTypeID";
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to check if person passed per test type or doesn't", EventLogEntryType.Error);
+
             }
             finally
             {
@@ -583,6 +670,14 @@ and ta.TestTypeID = @TestTypeID";
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to check if person attended test type or doesn't", EventLogEntryType.Error);
+
                 return false;
             }
             finally
@@ -628,6 +723,13 @@ and ta.TestTypeID = @TestTypeID";
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to get test id", EventLogEntryType.Error);
 
             }
             finally
