@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -36,6 +37,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to get all Local Driving License Applications", EventLogEntryType.Error);
+
                 return null;
             }
             finally
@@ -82,6 +91,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to find Local Driving License Application", EventLogEntryType.Error);
+
                 return false;
             }
             finally
@@ -125,6 +142,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to add new Local Driving License Application", EventLogEntryType.Error);
+
             }
             finally
             {
@@ -158,6 +183,13 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to update Local Driving License Application", EventLogEntryType.Error);
 
             }
             finally
@@ -191,6 +223,13 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to delete Local Driving License Application", EventLogEntryType.Error);
 
             }
             finally
@@ -227,6 +266,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to check if Local Driving License Application exists or doesn't", EventLogEntryType.Error);
+
                 return false;
             }
             finally
@@ -272,6 +319,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to check if person has new license class application or doesn't", EventLogEntryType.Error);
+
                 return false;
             }
             finally
@@ -315,6 +370,15 @@ where ld.LocalDrivingLicenseApplicationID = @LocalDrivingLicenseApplicationID ";
             }
             catch
             {
+
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to check if LD App Applicant has License or doesn't", EventLogEntryType.Error);
+
                 return false;
             }
             finally
@@ -358,6 +422,14 @@ where ld.LocalDrivingLicenseApplicationID = @LocalDrivingLicenseApplicationID an
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to check if LD App Applicant Active has License or doesn't", EventLogEntryType.Error);
+
                 return false;
             }
             finally
@@ -403,6 +475,14 @@ where ld.LocalDrivingLicenseApplicationID = @LocalDrivingLicenseApplicationID an
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to check if person has a license or doesn't", EventLogEntryType.Error);
+
                 return false;
             }
             finally
