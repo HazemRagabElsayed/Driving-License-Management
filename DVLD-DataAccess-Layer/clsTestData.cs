@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -36,6 +37,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to get all tests", EventLogEntryType.Error);
+
                 return null;
             }
             finally
@@ -93,6 +102,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to find test", EventLogEntryType.Error);
+
                 return false;
             }
             finally
@@ -158,6 +175,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to add new test", EventLogEntryType.Error);
+
             }
             finally
             {
@@ -205,6 +230,13 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to update test", EventLogEntryType.Error);
 
             }
             finally
@@ -238,6 +270,13 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to delete test", EventLogEntryType.Error);
 
             }
             finally
@@ -304,6 +343,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to get last test per test type", EventLogEntryType.Error);
+
                 return false;
             }
             finally
@@ -344,6 +391,14 @@ namespace DVLDDataAccessLayer
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to count passed tests", EventLogEntryType.Error);
+
             }
             finally
             {
@@ -383,6 +438,14 @@ where ld.LocalDrivingLicenseApplicationID = @LocalDrivingLicenseApplicationID an
             }
             catch
             {
+                string SourceName = "DVLD App";
+                if (!EventLog.Exists(SourceName))
+                {
+                    EventLog.CreateEventSource(SourceName, "Application");
+                }
+
+                EventLog.WriteEntry(SourceName, "Error : Failed to get total test trials per test type", EventLogEntryType.Error);
+
             }
             finally
             {
