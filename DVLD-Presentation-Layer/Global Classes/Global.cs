@@ -95,15 +95,13 @@ namespace MySolution.Global
             string UserValueName = "UserName";
             string PasswordValueName = "Password";
 
-            string HashedPassword = ComputeHashing(Password);
-
 
             try
             {
                 UserName = (string)Registry.GetValue(KeyPath, UserValueName, null);
-                HashedPassword = (string)Registry.GetValue(KeyPath, PasswordValueName, null);
+                Password = (string)Registry.GetValue(KeyPath, PasswordValueName, null);
 
-                if (UserName != null && HashedPassword != null)
+                if (UserName != null && Password != null)
                 {
                     return true;
                 }
