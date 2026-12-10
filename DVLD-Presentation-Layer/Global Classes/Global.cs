@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Messaging;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -112,6 +113,20 @@ namespace MySolution.Global
                 MessageBox.Show("Error : " + ex.Message);
                 return false;
             }
+        }
+
+        static public string ComputeHashing(string Password)
+        {
+            string HashedData = string.Empty;
+
+            using (SHA256 sha = SHA256.Create())
+            {
+                byte[] Bytes = sha.ComputeHash(Encoding.UTF8.GetBytes(Password));
+
+                HashedData = BitConverter.ToString(Bytes).Replace("-", "").ToLower();
+
+            }
+            return HashedData;
         }
     }
 }
