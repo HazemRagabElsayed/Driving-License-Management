@@ -29,7 +29,7 @@ namespace MySolution
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
-            clsUser CurrentUser = clsUser.Find(txtUserName.Text, txtPassword.Text);
+            clsUser CurrentUser = clsUser.Find(txtUserName.Text, clsGlobal.ComputeHashing(txtPassword.Text));
 
             if (CurrentUser == null)
             {
