@@ -20,7 +20,9 @@ namespace MySolution.Global
         {
             string KeyPath = @"HKEY_LOCAL_MACHINE\SOFTWARE\DVLD";
             string UserValueName = "UserName";
-            string PasswordValueName = "Password";
+            string PasswordValueName = "HashedPassword";
+
+            string HashedPassword = ComputeHashing(Password);
 
             try
             {
@@ -30,7 +32,7 @@ namespace MySolution.Global
                 Console.WriteLine($"UserName Data : {UserName}" +
                     $" is stored successfully in Value Name : {UserValueName}" +
                     $" in path : {KeyPath}");
-                Console.WriteLine($"Password Data : {Password}" +
+                Console.WriteLine($"Password Data : {HashedPassword}" +
                     $" is stored successfully in Value Name : {PasswordValueName}" +
                     $" in path : {KeyPath}");
 
@@ -93,12 +95,15 @@ namespace MySolution.Global
             string UserValueName = "UserName";
             string PasswordValueName = "Password";
 
+            string HashedPassword = ComputeHashing(Password);
+
+
             try
             {
                 UserName = (string)Registry.GetValue(KeyPath, UserValueName, null);
-                Password = (string)Registry.GetValue(KeyPath, PasswordValueName, null);
+                HashedPassword = (string)Registry.GetValue(KeyPath, PasswordValueName, null);
 
-                if (UserName != null && Password != null)
+                if (UserName != null && HashedPassword != null)
                 {
                     return true;
                 }
