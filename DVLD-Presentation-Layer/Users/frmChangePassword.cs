@@ -26,7 +26,7 @@ namespace MySolution.Users
 
         void ValidateCurrentPassword()
         {
-            if (txtCurrentPassword.Text != _User.Password)
+            if (clsGlobal.ComputeHashing(txtCurrentPassword.Text) != _User.Password)
             {
                 epValidation.SetError(txtCurrentPassword, "Current password is wrong!");
                 return;
@@ -40,7 +40,7 @@ namespace MySolution.Users
                 epValidation.SetError(txtNewPassword, "New Password cannot be blank");
                 return;
             }
-            if (txtNewPassword.Text == _User.Password)
+            if (clsGlobal.ComputeHashing(txtNewPassword.Text) == _User.Password)
             {
                 epValidation.SetError(txtNewPassword, "New Password cannot be same as old password");
                 return;
@@ -61,10 +61,10 @@ namespace MySolution.Users
 
             if (_User != null)
             {
-                if (txtCurrentPassword.Text != _User.Password
+                if (clsGlobal.ComputeHashing(txtCurrentPassword.Text) != _User.Password
                     || txtNewPassword.Text == ""
                     || txtNewPassword.Text != txtConfirmPassword.Text
-                    || txtNewPassword.Text == _User.Password)
+                    || clsGlobal.ComputeHashing(txtNewPassword.Text) == _User.Password)
                 {
 
                     MessageBox.Show("Some fields are not valid!" +
@@ -72,7 +72,7 @@ namespace MySolution.Users
                     , MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
-                _User.Password = txtNewPassword.Text;
+                _User.Password = clsGlobal.ComputeHashing(txtNewPassword.Text);
 
                 if (_User.Save())
                 {
