@@ -49,7 +49,7 @@ namespace MySolution
             if (chkRememberLogin.Checked)
             {
 
-                clsGlobal.RememberUserNameAndPassword(CurrentUser.UserName, CurrentUser.Password);
+                clsGlobal.RememberUserNameAndPassword(CurrentUser.UserName, txtPassword.Text);
 
             }
             else
